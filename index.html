@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notion</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+  <link rel="stylesheet" href="src/styles/variables.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/blocks.css">
+  <link rel="stylesheet" href="src/styles/overlays.css">
+</head>
+<body>
+
+  <div id="app">
+    <!-- ======================================================================
+         SIDEBAR
+         ====================================================================== -->
+    <aside id="sidebar">
+      <div class="workspace-header">
+        <button class="workspace-btn" id="workspace-selector-btn" title="Switch workspace">
+          <div class="workspace-avatar">L</div>
+          <span class="workspace-name">Lucas's Notion</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Close sidebar (Ctrl+\)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="sidebar-action-btn" id="quick-search-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search</span>
+          <span class="shortcut-badge">Ctrl+P</span>
+        </button>
+        <button class="sidebar-action-btn" id="new-page-sidebar-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New Page</span>
+          <span class="shortcut-badge">Ctrl+N</span>
+        </button>
+      </div>
+
+      <div class="sidebar-content">
+        <div id="favorites-section" style="display: none;">
+          <div class="sidebar-section-title">Favorites</div>
+          <div class="page-tree" id="favorites-tree"></div>
+        </div>
+
+        <div id="workspace-pages-section">
+          <div class="sidebar-section-title">
+            <span>Pages</span>
+            <button class="page-item-btn" id="add-root-page-btn" title="Add a page">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="page-tree" id="pages-tree"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-action-btn" id="trash-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+          <span>Trash</span>
+          <span id="trash-count-badge" style="margin-left:auto; font-size:12px; color:var(--text-tertiary);">0</span>
+        </button>
+      </div>
+
+      <div class="sidebar-resizer" id="sidebar-resizer" title="Drag to resize"></div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT AREA
+         ====================================================================== -->
+    <main id="main-content">
+      <button class="sidebar-open-btn" id="sidebar-open-btn" title="Open sidebar (Ctrl+\)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg>
+      </button>
+
+      <header class="top-bar">
+        <div class="breadcrumbs" id="breadcrumbs-container"></div>
+
+        <div class="top-bar-actions">
+          <div class="save-indicator">
+            <span class="save-dot" id="save-dot"></span>
+            <span id="save-status-text">Saved</span>
+          </div>
+
+          <button class="action-icon-btn" id="undo-btn" title="Undo (Ctrl+Z)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button class="action-icon-btn" id="redo-btn" title="Redo (Ctrl+Shift+Z)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+          </button>
+
+          <button class="action-icon-btn" id="favorite-toggle-btn" title="Favorite / Unfavorite page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+
+          <button class="action-icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+            <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="theme-icon-moon" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <button class="action-icon-btn" id="more-page-options-btn" title="Page settings & Export">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-viewport" id="page-viewport">
+        <div class="page-cover-wrapper" id="page-cover">
+          <div class="page-cover-actions">
+            <button class="cover-action-btn" id="change-cover-btn">Change cover</button>
+            <button class="cover-action-btn" id="remove-cover-btn">Remove</button>
+          </div>
+        </div>
+
+        <div class="page-container">
+          <div class="page-header">
+            <div class="page-icon-container" id="page-icon-container">
+              <span class="page-icon-btn" id="page-icon-btn">📄</span>
+            </div>
+
+            <div class="page-header-controls" id="header-prompts">
+              <button class="header-prompt-btn" id="add-icon-prompt-btn">
+                <span>😀</span> Add icon
+              </button>
+              <button class="header-prompt-btn" id="add-cover-prompt-btn">
+                <span>🖼️</span> Add cover
+              </button>
+            </div>
+
+            <h1 class="page-title-input" id="page-title-input" contenteditable="true" spellcheck="true" data-placeholder="Untitled"></h1>
+
+            <div class="page-meta">
+              <span id="page-last-edited">Edited just now</span>
+              <span>•</span>
+              <span id="page-stats-summary">0 words</span>
+            </div>
+          </div>
+
+          <div class="blocks-container" id="blocks-container"></div>
+          <div class="canvas-bottom-pad" id="canvas-bottom-pad"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="status-bar" id="status-bar">
+      <span id="stat-words">0 words</span>
+      <span>•</span>
+      <span id="stat-chars">0 characters</span>
+      <span>•</span>
+      <span id="stat-blocks">0 blocks</span>
+    </div>
+  </div>
+
+  <!-- FLOATING SLASH COMMAND PALETTE (/) -->
+  <div id="slash-menu">
+    <div class="slash-search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="slash-search-input" placeholder="Filter commands...">
+    </div>
+    <div class="slash-list" id="slash-items-list"></div>
+  </div>
+
+  <!-- INLINE FORMATTING TOOLBAR -->
+  <div id="inline-toolbar">
+    <button class="toolbar-btn" data-command="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+    <button class="toolbar-btn" data-command="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+    <button class="toolbar-btn" data-command="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+    <button class="toolbar-btn" data-command="strikeThrough" title="Strikethrough"><s>S</s></button>
+    <button class="toolbar-btn" id="toolbar-code-btn" title="Inline Code"><code>&lt;&gt;</code></button>
+    <div class="toolbar-divider"></div>
+    <button class="toolbar-btn" id="toolbar-link-btn" title="Link">🔗</button>
+    <button class="toolbar-btn" id="toolbar-color-btn" title="Text Color">🎨</button>
+  </div>
+
+  <!-- COLOR SELECTOR POPOVER -->
+  <div id="color-popover">
+    <div class="color-section-label">Color</div>
+    <div class="color-grid" id="text-colors-grid"></div>
+    <div class="color-section-label" style="margin-top: 4px;">Background</div>
+    <div class="color-grid" id="bg-colors-grid"></div>
+  </div>
+
+  <!-- BLOCK CONTEXT MENU (⠿) -->
+  <div id="block-context-menu">
+    <div class="menu-item danger" id="block-menu-delete">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6"/></svg>
+      <span>Delete</span>
+    </div>
+    <div class="menu-item" id="block-menu-duplicate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="13" height="13" x="9" y="9" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>Duplicate</span>
+    </div>
+    <div class="menu-divider"></div>
+    <div class="menu-item turn-into-sub">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+      <span>Turn into</span>
+      <svg style="margin-left:auto; width:12px; height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      <div class="turn-into-list" id="turn-into-list"></div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTEXT MENU (Sidebar right click) -->
+  <div id="sidebar-context-menu">
+    <div class="menu-item" id="ctx-page-new-sub">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add sub-page</span>
+    </div>
+    <div class="menu-item" id="ctx-page-favorite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span id="ctx-favorite-label">Add to Favorites</span>
+    </div>
+    <div class="menu-item" id="ctx-page-duplicate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="13" height="13" x="9" y="9" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>Duplicate</span>
+    </div>
+    <div class="menu-item" id="ctx-page-rename">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+      <span>Rename</span>
+    </div>
+    <div class="menu-divider"></div>
+    <div class="menu-item danger" id="ctx-page-delete">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6"/></svg>
+      <span>Delete page</span>
+    </div>
+  </div>
+
+  <!-- PAGE OPTIONS MENU -->
+  <div id="page-options-menu" class="page-options-menu">
+    <div class="menu-item" id="opt-export-md">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      <span>Export as Markdown</span>
+    </div>
+    <div class="menu-item" id="opt-export-json">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Export Workspace (JSON)</span>
+    </div>
+    <div class="menu-divider"></div>
+    <div class="menu-item" id="opt-reset-sample">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>Reset to Sample Data</span>
+    </div>
+  </div>
+
+  <!-- EMOJI PICKER MODAL -->
+  <div id="emoji-picker-modal">
+    <div class="emoji-picker-top">
+      <input type="text" class="emoji-search-input" id="emoji-search-input" placeholder="Search emojis...">
+      <div class="emoji-quick-actions">
+        <button class="emoji-quick-btn" id="random-emoji-btn">🎲 Random</button>
+        <button class="emoji-quick-btn" id="remove-emoji-btn">❌ Remove</button>
+      </div>
+    </div>
+    <div class="emoji-grid" id="emoji-grid"></div>
+  </div>
+
+  <!-- COVER PICKER MODAL -->
+  <div id="cover-picker-modal">
+    <div class="cover-picker-title">Select Page Cover</div>
+    <div class="cover-custom-url-wrap">
+      <input type="text" class="cover-custom-url-input" id="cover-custom-url-input" placeholder="Paste image link URL...">
+      <button class="image-submit-btn" id="cover-custom-submit-btn">Apply</button>
+    </div>
+    <div class="cover-presets-grid" id="cover-presets-grid"></div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div id="search-modal-backdrop">
+    <div id="search-modal">
+      <div class="search-input-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="spotlight-search-input" placeholder="Search pages or block contents..." autofocus>
+      </div>
+      <div class="search-results-list" id="search-results-list"></div>
+      <div class="search-footer">
+        <span>Use <kbd>↑</kbd> <kbd>↓</kbd> to navigate, <kbd>Enter</kbd> to open</span>
+        <span><kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRASH MODAL -->
+  <div id="trash-modal-backdrop">
+    <div id="trash-modal">
+      <div class="trash-header">
+        <div class="trash-title"><span>🗑️ Trash</span></div>
+        <button class="trash-action-btn danger" id="empty-trash-btn">Empty Trash</button>
+      </div>
+      <div class="trash-list" id="trash-list"></div>
+      <div class="search-footer">
+        <span>Pages in trash can be restored or permanently removed.</span>
+        <button class="trash-action-btn" id="close-trash-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

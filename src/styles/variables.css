@@ -1,0 +1,147 @@
+/* ==========================================================================
+   NOTION CLONE - DESIGN SYSTEM, CSS VARIABLES & BASE RESET
+   ========================================================================== */
+:root {
+  /* Light theme (Notion matching palette) */
+  --bg-app: #ffffff;
+  --bg-sidebar: #f7f7f5;
+  --bg-sidebar-hover: rgba(55, 53, 47, 0.08);
+  --bg-sidebar-active: rgba(55, 53, 47, 0.12);
+  --bg-hover: rgba(55, 53, 47, 0.06);
+  --bg-active: rgba(55, 53, 47, 0.1);
+  --bg-card: #ffffff;
+  --bg-modal: #ffffff;
+  --bg-callout: #f1f1ef;
+  --bg-code: #f7f6f3;
+  --bg-quote-border: #37352f;
+  --bg-tag: rgba(55, 53, 47, 0.08);
+
+  --text-main: #37352f;
+  --text-secondary: rgba(55, 53, 47, 0.65);
+  --text-tertiary: rgba(55, 53, 47, 0.42);
+  --text-placeholder: rgba(55, 53, 47, 0.35);
+
+  --border-color: rgba(55, 53, 47, 0.09);
+  --border-strong: rgba(55, 53, 47, 0.16);
+  --border-divider: rgba(55, 53, 47, 0.12);
+
+  --accent-blue: #2383e2;
+  --accent-blue-hover: #1b6fc2;
+  --accent-blue-subtle: rgba(35, 131, 226, 0.12);
+  --selection-bg: rgba(35, 131, 226, 0.28);
+
+  --shadow-sm: 0 1px 3px rgba(15, 15, 15, 0.05), 0 0 0 1px rgba(15, 15, 15, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 15, 15, 0.08), 0 0 0 1px rgba(15, 15, 15, 0.06);
+  --shadow-lg: 0 10px 30px rgba(15, 15, 15, 0.14), 0 0 0 1px rgba(15, 15, 15, 0.07);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+
+  --sidebar-width: 260px;
+  --header-height: 48px;
+}
+
+[data-theme="dark"] {
+  --bg-app: #191919;
+  --bg-sidebar: #202020;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.055);
+  --bg-sidebar-active: rgba(255, 255, 255, 0.09);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-active: rgba(255, 255, 255, 0.08);
+  --bg-card: #252525;
+  --bg-modal: #252525;
+  --bg-callout: #252525;
+  --bg-code: #252525;
+  --bg-quote-border: rgba(255, 255, 255, 0.8);
+  --bg-tag: rgba(255, 255, 255, 0.08);
+
+  --text-main: rgba(255, 255, 255, 0.9);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-tertiary: rgba(255, 255, 255, 0.4);
+  --text-placeholder: rgba(255, 255, 255, 0.3);
+
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-divider: rgba(255, 255, 255, 0.12);
+
+  --accent-blue: #2eaadc;
+  --accent-blue-hover: #3bbced;
+  --accent-blue-subtle: rgba(46, 170, 220, 0.18);
+  --selection-bg: rgba(46, 170, 220, 0.35);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-app);
+  font-size: 15px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input, textarea {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 125, 125, 0.25);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 125, 125, 0.45);
+}
